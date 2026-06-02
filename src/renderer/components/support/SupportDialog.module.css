@@ -1,0 +1,122 @@
+.lead {
+  margin: 0 0 var(--s4);
+  line-height: 1.5;
+  color: var(--text-muted);
+  font-size: var(--fz-md);
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--s3);
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  transition:
+    border-color var(--dur) var(--ease),
+    background var(--dur) var(--ease);
+}
+a.link:hover {
+  border-color: var(--accent);
+  background: var(--surface-3);
+}
+.linkTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  font-weight: 600;
+  font-size: var(--fz-md);
+}
+.linkUrl {
+  font-size: var(--fz-xs);
+  color: var(--text-muted);
+  word-break: break-all;
+}
+.crypto {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--s2);
+  flex-wrap: wrap;
+  padding: var(--s3);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.cryptoNet {
+  flex: 0 0 100%;
+  font-weight: 600;
+  font-size: var(--fz-md);
+}
+.addr {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+  word-break: break-all;
+  font-family: var(--mono);
+  font-size: var(--fz-xs);
+  color: var(--text-muted);
+}
+.addr:hover {
+  color: var(--text);
+}
+.copy {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  padding: 6px var(--s2);
+  cursor: pointer;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  font-size: var(--fz-xs);
+  transition:
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+.copy:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.copied,
+.copied:hover {
+  color: var(--success);
+  border-color: var(--success);
+}
+.more {
+  margin-top: var(--s2);
+}
+.summary {
+  cursor: pointer;
+  padding: var(--s2) 0;
+  color: var(--text-muted);
+  font-size: var(--fz-sm);
+  list-style: none;
+}
+.summary:hover {
+  color: var(--text);
+}
+.summary::-webkit-details-marker {
+  display: none;
+}
+.more > .list {
+  margin-top: var(--s2);
+}
+.subhead {
+  margin: var(--s5) 0 var(--s3);
+  font-size: var(--fz-md);
+  font-weight: 600;
+  color: var(--text);
+}

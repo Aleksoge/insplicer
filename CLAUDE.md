@@ -41,7 +41,8 @@ src/
     store/useStore.ts    Zustand + zundo (undo/redo). Вся правка состояния — здесь.
     store/selectors.ts   useOrderedClips / useTotalDuration / useSelectedClip / useUndoRedo
     hooks/               usePlayer (движок <video>), useDropFiles, useShortcuts, useExport
-    components/          layout · library · preview · timeline · export · ui (примитивы)
+    components/          layout · library · preview · timeline · export · support · ui (примитивы)
+                         support/SupportDialog — модалка «Поддержать» (донаты + крипта с копированием + контакты автора), вход — иконка-сердце в Header
     design/              tokens.css (обе темы) · global.css
 ```
 
@@ -57,7 +58,7 @@ src/
 
 ## Сделано (v1, DoD выполнен)
 
-Импорт (drag-n-drop / кнопка) → медиатека с миниатюрами → две дорожки с перестановкой/переносом/свопом → обрезка краёв → разрез (Ctrl+K) → удаление → undo/redo → зум/вписать → предпросмотр единой ленты с транспортом → экспорт в один MP4 (разрешение/качество, прогресс, отмена, «показать в папке»). Обе темы, пустые состояния, тосты ошибок, ErrorBoundary, сохранение размеров окна. Покрытие: домен + main-утилиты (Vitest), реальный прогон ffmpeg (probe/export) и плеера (clip://) через Playwright+Electron.
+Импорт (drag-n-drop / кнопка) → медиатека с миниатюрами → две дорожки с перестановкой/переносом/свопом → обрезка краёв → разрез (Ctrl+K) → удаление → undo/redo → зум/вписать → предпросмотр единой ленты с транспортом → экспорт в один MP4 (разрешение/качество, прогресс, отмена, «показать в папке»). Обе темы, пустые состояния, тосты ошибок, ErrorBoundary, сохранение размеров окна, модалка «Поддержать» (донат-площадки, криптоадреса с копированием, контакты автора). Покрытие: домен + main-утилиты (Vitest), реальный прогон ffmpeg (probe/export) и плеера (clip://) через Playwright+Electron.
 
 ## НЕ сделано (задел)
 

@@ -21,6 +21,7 @@ function createWindow(): void {
     show: false,
     backgroundColor: '#0e0f12',
     autoHideMenuBar: true,
+    icon: join(dir, '../../resources/icon.png'),
     webPreferences: {
       preload: join(dir, '../preload/index.mjs'),
       sandbox: false,

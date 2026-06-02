@@ -38,7 +38,7 @@ export type ExportStatus =
 
 export interface State {
   project: ProjectState
-  ui: { selectedClipId: string | null; zoom: number } // zoom = px на секунду
+  ui: { selectedClipId: string | null; zoom: number; asideWidth: number; dockHeight: number } // zoom = px на секунду
   player: { currentSec: number; playing: boolean; volume: number; muted: boolean }
   exportStatus: ExportStatus
   theme: Theme
@@ -63,6 +63,8 @@ export interface State {
   removeSelected: () => void
   select: (clipId: string | null) => void
   setZoom: (zoom: number) => void
+  setAsideWidth: (px: number) => void
+  setDockHeight: (px: number) => void
   // плеер
   play: () => void
   pause: () => void
@@ -127,7 +129,7 @@ export const useStore = create<State>()(
   temporal(
     (set, get) => ({
       project: initialProject(),
-      ui: { selectedClipId: null, zoom: 80 },
+      ui: { selectedClipId: null, zoom: 80, asideWidth: 280, dockHeight: 300 },
       player: { currentSec: 0, playing: false, volume: 1, muted: false },
       exportStatus: { state: 'idle' },
       theme: 'dark',
@@ -225,6 +227,8 @@ export const useStore = create<State>()(
 
       select: (clipId) => set((s) => ({ ui: { ...s.ui, selectedClipId: clipId } })),
       setZoom: (zoom) => set((s) => ({ ui: { ...s.ui, zoom: Math.min(400, Math.max(4, zoom)) } })),
+      setAsideWidth: (px) => set((s) => ({ ui: { ...s.ui, asideWidth: Math.min(560, Math.max(200, px)) } })),
+      setDockHeight: (px) => set((s) => ({ ui: { ...s.ui, dockHeight: Math.min(900, Math.max(140, px)) } })),
 
       play: () => set((s) => ({ player: { ...s.player, playing: true } })),
       pause: () => set((s) => ({ player: { ...s.player, playing: false } })),

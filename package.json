@@ -15,7 +15,8 @@
     "test:run": "vitest run",
     "test:e2e": "playwright test",
     "check": "tsc --noEmit && vitest run && electron-vite build",
-    "dist": "electron-vite build && electron-builder"
+    "dist": "electron-vite build && electron-builder",
+    "gen:icons": "node scripts/gen-icons.mjs"
   },
   "dependencies": {
     "electron-store": "^10.0.0",
@@ -36,7 +37,9 @@
     "electron": "^31.7.0",
     "electron-builder": "^24.13.3",
     "electron-vite": "^2.3.0",
+    "jimp": "^0.22.12",
     "lucide-react": "^0.460.0",
+    "png-to-ico": "^2.1.8",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "typescript": "^5.6.3",
@@ -48,11 +51,34 @@
   "build": {
     "appId": "com.insplicer.app",
     "productName": "Insplicer",
-    "directories": { "output": "dist" },
-    "files": ["out/**/*", "package.json"],
-    "asarUnpack": ["**/node_modules/ffmpeg-static/**", "**/node_modules/ffprobe-static/**"],
-    "win": { "target": ["nsis", "portable"] },
-    "mac": { "category": "public.app-category.video", "target": ["dmg"] },
-    "linux": { "category": "AudioVideo", "target": ["AppImage"] }
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "**/node_modules/ffmpeg-static/**",
+      "**/node_modules/ffprobe-static/**"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "mac": {
+      "category": "public.app-category.video",
+      "target": [
+        "dmg"
+      ]
+    },
+    "linux": {
+      "category": "AudioVideo",
+      "target": [
+        "AppImage"
+      ]
+    }
   }
 }

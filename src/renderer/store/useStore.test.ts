@@ -26,7 +26,7 @@ function reset(): void {
       mediaById: {},
       clipsById: {},
     },
-    ui: { selectedClipId: null, zoom: 80 },
+    ui: { selectedClipId: null, zoom: 80, asideWidth: 280, dockHeight: 300 },
     player: { currentSec: 0, playing: false, volume: 1, muted: false },
     exportStatus: { state: 'idle' },
     mediaThumbs: {},

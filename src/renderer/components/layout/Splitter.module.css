@@ -1,0 +1,54 @@
+.splitter {
+  position: relative;
+  flex-shrink: 0;
+  background: transparent;
+  z-index: 3;
+}
+.splitter::after {
+  content: '';
+  position: absolute;
+  background: var(--border);
+  transition: background var(--dur) var(--ease);
+}
+.splitter:hover::after,
+.splitter:focus-visible::after {
+  background: var(--accent);
+}
+.splitter:focus-visible {
+  outline: none;
+}
+
+/* вертикальный разделитель — тянет ширину */
+.x {
+  width: 7px;
+  cursor: col-resize;
+  align-self: stretch;
+}
+.x::after {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+}
+.x:hover::after,
+.x:focus-visible::after {
+  width: 2px;
+}
+
+/* горизонтальный разделитель — тянет высоту */
+.y {
+  height: 7px;
+  cursor: row-resize;
+}
+.y::after {
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 1px;
+}
+.y:hover::after,
+.y:focus-visible::after {
+  height: 2px;
+}
