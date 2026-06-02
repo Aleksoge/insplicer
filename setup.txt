@@ -1,0 +1,102 @@
+Insplicer — шпаргалка по сборке и запуску
+==========================================
+
+Требования
+----------
+- Node.js 20+ и npm        (проверка: node -v, npm -v)
+- Git
+- Интернет при первой установке (скачиваются electron и ffmpeg-бинарники)
+
+Эта машина: в окружении задана ELECTRON_RUN_AS_NODE=1 — из-за неё Electron
+стартует как Node без окна. Перед GUI-командами снимите её:
+  bash:        unset ELECTRON_RUN_AS_NODE
+  PowerShell:  Remove-Item Env:ELECTRON_RUN_AS_NODE
+
+
+1) Установка зависимостей
+-------------------------
+  npm install
+
+
+2) Запуск в разработке (окно + горячая перезагрузка)
+----------------------------------------------------
+  npm run dev
+  (если окно не появилось — снимите ELECTRON_RUN_AS_NODE, см. выше)
+
+
+3) Проверка (главный гейт качества)
+-----------------------------------
+  npm run check        # tsc (типы) + юнит-тесты + сборка — всё разом
+  npm run test:run     # только юнит-тесты (Vitest)
+  npm run test:e2e     # E2E (Playwright + Electron): реальный экспорт/плеер
+
+
+4) Сборка приложения (без установщика)
+--------------------------------------
+  npm run build        # результат в out/  (main, preload, renderer)
+  npm run start        # запустить собранное превью
+
+
+5) Получить EXE / установщик (Windows)
+--------------------------------------
+  npm run dist
+  Результат в папке dist/:
+    - Insplicer Setup <версия>.exe    установщик (NSIS)
+    - Insplicer <версия>.exe          portable (без установки)
+
+  ВАЖНО: для dist на Windows нужен включённый «Режим разработчика»
+  (Параметры → Конфиденциальность и безопасность → Для разработчиков),
+  иначе electron-builder не сможет распаковать winCodeSign (симлинки).
+  Обычная сборка и запуск (build/dev) этого НЕ требуют.
+
+
+6) Иконки приложения
+--------------------
+  Источник: resources/icon-source.png
+  npm run gen:icons    # → resources/icon.png и build/icon.{ico,png}
+
+
+7) Экспорт в Google Drive (публичная ссылка)
+--------------------------------------------
+  В диалоге экспорта вкладка «Google Drive»: видео собирается, заливается в
+  папку «Majestic RP» и получает ссылку «доступ всем по ссылке».
+
+  Разовая настройка (нужен свой OAuth-клиент Google — бесплатно):
+    1. console.cloud.google.com → создайте проект.
+    2. APIs & Services → Library → включите «Google Drive API».
+    3. APIs & Services → OAuth consent screen → тип External →
+       в разделе Test users добавьте свой Google-аккаунт.
+    4. Credentials → Create credentials → OAuth client ID → тип «Desktop app».
+    5. Client ID и Client Secret вставьте в приложении: вкладка «Google Drive»
+       → поля Client ID / Client Secret → «Сохранить ключи».
+    6. «Войти в Google» → подтвердите доступ в браузере.
+
+  Дальше жмите «Экспортировать и загрузить» — получите публичную ссылку и
+  кнопку «Копировать».
+  Права минимальные (scope drive.file: приложение видит только свои файлы),
+  ключи и токен хранятся зашифрованно (Electron safeStorage).
+
+
+Где что лежит
+-------------
+  src/         исходники (main / preload / renderer)
+  out/         собранное приложение (npm run build)   — не в git
+  dist/        установщики (npm run dist)              — не в git
+  build/       иконки для упаковки (icon.ico, icon.png)
+  resources/   иконка окна + исходник иконки
+  e2e/         E2E-тесты (Playwright)
+  docs/        спека и план
+
+
+Частые проблемы
+---------------
+- Окно не открывается / electron печатает версию Node:
+    снимите ELECTRON_RUN_AS_NODE (см. вверху).
+
+- "Electron failed to install correctly":
+    бинарник распаковался частично. Распакуйте кэш-зип вручную:
+      tar -xf "%LOCALAPPDATA%\electron\Cache\<hash>\electron-*.zip" -C node_modules\electron\dist
+    и создайте node_modules\electron\path.txt с содержимым:  electron.exe
+
+- dist падает на winCodeSign:
+    включите «Режим разработчика» Windows (см. п.5).

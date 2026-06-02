@@ -33,9 +33,17 @@ export interface ExportRequest {
 export interface ExportProgress {
   ratio: number
   etaSec?: number
+  phase?: 'encode' | 'upload'
 }
 
 export type ExportResult = { ok: true } | { ok: false; error: string }
+
+export interface DriveStatus {
+  configured: boolean
+  signedIn: boolean
+  email?: string
+}
+export type DriveUploadResult = { ok: true; link: string } | { ok: false; error: string }
 
 export interface Api {
   openFiles(): Promise<string[]>
@@ -50,4 +58,10 @@ export interface Api {
   storeSet(key: string, value: unknown): Promise<void>
   showInFolder(path: string): Promise<void>
   onMenu(cb: (action: string) => void): () => void
+  // Google Drive
+  gdriveStatus(): Promise<DriveStatus>
+  gdriveSetCredentials(clientId: string, clientSecret: string): Promise<void>
+  gdriveSignIn(): Promise<{ ok: boolean; email?: string; error?: string }>
+  gdriveSignOut(): Promise<void>
+  gdriveUpload(req: ExportRequest): Promise<DriveUploadResult>
 }

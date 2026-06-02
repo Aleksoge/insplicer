@@ -1,0 +1,130 @@
+.muted {
+  color: var(--text-muted);
+  font-size: var(--fz-sm);
+  padding: var(--s2) 0;
+}
+
+.keys {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.guide {
+  display: flex;
+  gap: var(--s2);
+  padding: var(--s3);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  font-size: var(--fz-sm);
+  color: var(--text-muted);
+}
+.guideIcon {
+  flex-shrink: 0;
+  color: var(--accent);
+  margin-top: 2px;
+}
+.guideText {
+  min-width: 0;
+}
+.link {
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.link:hover {
+  text-decoration: underline;
+}
+.steps {
+  margin: var(--s2) 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.input {
+  height: 36px;
+  padding: 0 var(--s3);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fz-sm);
+}
+.input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+}
+.row {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s2);
+}
+
+.signin {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s2) 0;
+}
+.changeKeys {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--fz-sm);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.changeKeys:hover {
+  color: var(--text);
+}
+.error {
+  flex-basis: 100%;
+  color: var(--danger);
+  font-size: var(--fz-sm);
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s3);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.acc {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-full);
+  background: var(--success);
+  flex-shrink: 0;
+}
+.email {
+  font-size: var(--fz-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.signout {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--fz-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.signout:hover {
+  color: var(--danger);
+}

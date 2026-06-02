@@ -69,5 +69,9 @@ test('скриншоты состояний', async () => {
   await page.waitForTimeout(300)
   await page.screenshot({ path: resolve(dir, 'export-dialog.png') })
 
+  await page.getByRole('button', { name: 'Google Drive' }).click()
+  await page.waitForTimeout(250)
+  await page.screenshot({ path: resolve(dir, 'export-drive.png') })
+
   await app.close()
 })

@@ -22,6 +22,12 @@ const api: Api = {
     ipcRenderer.on('menu', handler)
     return () => ipcRenderer.removeListener('menu', handler)
   },
+  gdriveStatus: () => ipcRenderer.invoke('gdriveStatus'),
+  gdriveSetCredentials: (clientId, clientSecret) =>
+    ipcRenderer.invoke('gdriveSetCredentials', clientId, clientSecret),
+  gdriveSignIn: () => ipcRenderer.invoke('gdriveSignIn'),
+  gdriveSignOut: () => ipcRenderer.invoke('gdriveSignOut'),
+  gdriveUpload: (req) => ipcRenderer.invoke('gdriveUpload', req),
 }
 
 contextBridge.exposeInMainWorld('api', api)

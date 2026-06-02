@@ -32,8 +32,8 @@ export type Theme = 'dark' | 'light'
 
 export type ExportStatus =
   | { state: 'idle' }
-  | { state: 'running'; ratio: number; etaSec?: number }
-  | { state: 'done'; outPath: string }
+  | { state: 'running'; ratio: number; etaSec?: number; phase?: 'encode' | 'upload' }
+  | { state: 'done'; outPath?: string; link?: string }
   | { state: 'error'; error: string }
 
 export interface State {
@@ -244,7 +244,8 @@ export const useStore = create<State>()(
           return { theme }
         }),
 
-      setExportProgress: (p) => set(() => ({ exportStatus: { state: 'running', ratio: p.ratio, etaSec: p.etaSec } })),
+      setExportProgress: (p) =>
+        set(() => ({ exportStatus: { state: 'running', ratio: p.ratio, etaSec: p.etaSec, phase: p.phase } })),
       setExportStatus: (status) => set(() => ({ exportStatus: status })),
     }),
     {

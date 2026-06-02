@@ -10,6 +10,57 @@
   flex-direction: column;
   gap: var(--s2);
 }
+.tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--surface-2);
+  padding: 4px;
+  border-radius: var(--r-sm);
+}
+.tab {
+  flex: 1;
+  height: 34px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: var(--fz-sm);
+  transition:
+    background var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+.tab:hover {
+  color: var(--text);
+}
+.tabActive,
+.tabActive:hover {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-1);
+}
+.linkBox {
+  display: flex;
+  gap: var(--s2);
+  width: 100%;
+}
+.linkInput {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 var(--s3);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fz-sm);
+}
+.linkInput:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+}
 .label {
   font-size: var(--fz-sm);
   color: var(--text-muted);

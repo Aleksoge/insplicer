@@ -1,12 +1,44 @@
+# ── Зависимости ──────────────────────────────
 node_modules/
+
+# ── Сборка и вывод ───────────────────────────
 out/
 dist/
 .vite/
-example/
-resources/ffmpeg/
-*.log
-.DS_Store
+*.tsbuildinfo
+
+# ── Тесты и артефакты ────────────────────────
+coverage/
 test-results/
 playwright-report/
 .shots/
+
+# ── Логи ─────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── Окружение и секреты ──────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Редакторы и ОС ───────────────────────────
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ── Локальные настройки Claude ───────────────
 .claude/settings.local.json
+
+# ── Референс LosslessCut (GPL) — не входит в репозиторий ──
+example/
+
+# ── Бинарники ffmpeg, если кладутся вручную ──
+resources/ffmpeg/

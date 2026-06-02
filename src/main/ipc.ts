@@ -4,6 +4,7 @@ import { probeFile } from './ffmpeg/probe'
 import { getThumbnail } from './ffmpeg/thumbnail'
 import { runExport } from './ffmpeg/export'
 import { storeGet, storeSet } from './store'
+import * as gdrive from './gdrive'
 import type { ExportProgress, ExportRequest } from '../shared/types'
 
 let exportAbort: AbortController | null = null
@@ -26,6 +27,23 @@ export function registerIpc(): void {
       if (!e.sender.isDestroyed()) e.sender.send('export:progress', p)
     }
     const res = await runExport(req, send, exportAbort.signal)
+    exportAbort = null
+    return res
+  })
+
+  ipcMain.handle('gdriveStatus', () => gdrive.getStatus())
+  ipcMain.handle('gdriveSetCredentials', (_e, clientId: string, clientSecret: string) =>
+    gdrive.setCredentials(clientId, clientSecret),
+  )
+  ipcMain.handle('gdriveSignIn', () => gdrive.signIn())
+  ipcMain.handle('gdriveSignOut', () => gdrive.signOut())
+  ipcMain.handle('gdriveUpload', async (e, req: ExportRequest) => {
+    exportAbort?.abort()
+    exportAbort = new AbortController()
+    const send = (p: ExportProgress): void => {
+      if (!e.sender.isDestroyed()) e.sender.send('export:progress', p)
+    }
+    const res = await gdrive.uploadExport(req, send, exportAbort.signal)
     exportAbort = null
     return res
   })
