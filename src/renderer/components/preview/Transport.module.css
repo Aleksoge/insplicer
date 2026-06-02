@@ -1,0 +1,31 @@
+.transport {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  flex-shrink: 0;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+}
+.play {
+  color: var(--text);
+}
+.time {
+  font-size: var(--fz-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  white-space: nowrap;
+}
+.total {
+  color: var(--text-muted);
+}
+.scrub {
+  flex: 1;
+  min-width: 0;
+}
+.vol {
+  width: 90px;
+  flex-shrink: 0;
+}

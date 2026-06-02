@@ -1,0 +1,32 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--s2);
+  padding: var(--s6);
+  height: 100%;
+  color: var(--text-muted);
+}
+.compact {
+  padding: var(--s4);
+}
+.icon {
+  color: var(--text-faint);
+  margin-bottom: var(--s1);
+}
+.title {
+  font-size: var(--fz-lg);
+  font-weight: 500;
+  color: var(--text);
+}
+.hint {
+  font-size: var(--fz-sm);
+  color: var(--text-muted);
+  max-width: 280px;
+  line-height: 1.5;
+}
+.action {
+  margin-top: var(--s3);
+}

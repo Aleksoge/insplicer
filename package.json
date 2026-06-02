@@ -1,0 +1,58 @@
+{
+  "name": "insplicer",
+  "version": "0.1.0",
+  "description": "Лёгкий open-source видеоредактор на Electron",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:e2e": "playwright test",
+    "check": "tsc --noEmit && vitest run && electron-vite build",
+    "dist": "electron-vite build && electron-builder"
+  },
+  "dependencies": {
+    "electron-store": "^10.0.0",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
+    "nanoid": "^5.0.8"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.1.0",
+    "@playwright/test": "^1.48.2",
+    "@radix-ui/react-dialog": "^1.1.2",
+    "@radix-ui/react-slider": "^1.2.1",
+    "@radix-ui/react-tooltip": "^1.1.3",
+    "@types/node": "^22.9.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "electron": "^31.7.0",
+    "electron-builder": "^24.13.3",
+    "electron-vite": "^2.3.0",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10",
+    "vitest": "^2.1.5",
+    "zundo": "^2.1.0",
+    "zustand": "^4.5.5"
+  },
+  "build": {
+    "appId": "com.insplicer.app",
+    "productName": "Insplicer",
+    "directories": { "output": "dist" },
+    "files": ["out/**/*", "package.json"],
+    "asarUnpack": ["**/node_modules/ffmpeg-static/**", "**/node_modules/ffprobe-static/**"],
+    "win": { "target": ["nsis", "portable"] },
+    "mac": { "category": "public.app-category.video", "target": ["dmg"] },
+    "linux": { "category": "AudioVideo", "target": ["AppImage"] }
+  }
+}

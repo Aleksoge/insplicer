@@ -1,0 +1,38 @@
+.root {
+  position: relative;
+  display: flex;
+  align-items: center;
+  user-select: none;
+  touch-action: none;
+  height: 20px;
+  width: 100%;
+}
+.track {
+  position: relative;
+  flex-grow: 1;
+  background: var(--surface-3);
+  border-radius: var(--r-full);
+  height: 4px;
+}
+.range {
+  position: absolute;
+  background: var(--accent);
+  border-radius: var(--r-full);
+  height: 100%;
+}
+.thumb {
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: var(--text);
+  border-radius: 50%;
+  box-shadow: var(--shadow-1);
+  transition: box-shadow var(--dur) var(--ease);
+}
+.thumb:hover {
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.thumb:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}

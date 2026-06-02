@@ -1,0 +1,12 @@
+node_modules/
+out/
+dist/
+.vite/
+example/
+resources/ffmpeg/
+*.log
+.DS_Store
+test-results/
+playwright-report/
+.shots/
+.claude/settings.local.json

@@ -1,0 +1,103 @@
+.clip {
+  position: absolute;
+  top: 6px;
+  height: 48px;
+  border-radius: var(--r-sm);
+  background-color: var(--clip);
+  background-size: cover;
+  background-position: center;
+  border: 1.5px solid transparent;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  box-shadow: var(--shadow-1);
+  display: flex;
+  align-items: flex-end;
+  will-change: transform, width;
+}
+.clip:hover {
+  border-color: var(--border-strong);
+}
+.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-1);
+}
+.dragging {
+  opacity: 0.9;
+  cursor: grabbing;
+  z-index: 10;
+}
+.badge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-radius: var(--r-full);
+  z-index: 2;
+}
+.body {
+  width: 100%;
+  padding: 4px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+}
+.name {
+  font-size: var(--fz-xs);
+  font-weight: 500;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dur {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.78);
+  font-variant-numeric: tabular-nums;
+}
+.handleLeft,
+.handleRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  cursor: ew-resize;
+}
+.handleLeft {
+  left: 0;
+}
+.handleRight {
+  right: 0;
+}
+.handleLeft::after,
+.handleRight::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 18px;
+  width: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0);
+  transition: background var(--dur) var(--ease);
+}
+.handleLeft::after {
+  left: 3px;
+}
+.handleRight::after {
+  right: 3px;
+}
+.clip:hover .handleLeft::after,
+.clip:hover .handleRight::after {
+  background: rgba(255, 255, 255, 0.7);
+}

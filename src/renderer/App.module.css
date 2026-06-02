@@ -1,0 +1,39 @@
+.app {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr); /* колонка не растягивается под широкий таймлайн */
+  background: var(--bg);
+  overflow: hidden;
+}
+.middle {
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.aside {
+  width: 280px;
+  min-width: 220px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.stage {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  min-height: 0;
+  background: var(--bg);
+}
+.dock {
+  height: 300px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}

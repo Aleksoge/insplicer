@@ -1,0 +1,44 @@
+.lib {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+}
+.lib.over {
+  outline: 2px dashed var(--accent);
+  outline-offset: -4px;
+  background: var(--accent-soft);
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s3) var(--s3) var(--s2) var(--s4);
+}
+.title {
+  font-size: var(--fz-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s2) var(--s3);
+}
+.dropHint {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: var(--s2);
+  text-align: center;
+  font-size: var(--fz-sm);
+  color: var(--accent);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}

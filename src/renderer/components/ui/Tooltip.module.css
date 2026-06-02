@@ -1,0 +1,26 @@
+.content {
+  background: var(--surface-3);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  font-size: var(--fz-sm);
+  line-height: 1.2;
+  box-shadow: var(--shadow-2);
+  border: 1px solid var(--border);
+  user-select: none;
+  z-index: 50;
+  animation: tooltipIn var(--dur) var(--ease);
+}
+.arrow {
+  fill: var(--surface-3);
+}
+@keyframes tooltipIn {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

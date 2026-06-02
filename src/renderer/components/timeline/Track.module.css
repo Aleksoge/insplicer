@@ -1,0 +1,9 @@
+.track {
+  position: relative;
+  height: 60px;
+  border-bottom: 1px solid var(--border);
+  background: var(--track);
+}
+.track:last-child {
+  border-bottom: none;
+}
